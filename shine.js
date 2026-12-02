@@ -1,5 +1,5 @@
-/*! StageMate v0.6.14 · Build 93 · 2026-11-27 */
-/* Glänzende Display-Knöpfe (Regelwerk): Farbe je Aufgabe, ein gemeinsamer Lichtstreifen für alle Knöpfe einer Seite. */
+/*! StageMate v0.6.21 · Build 100 · 2026-12-02 */
+/* Glänzende Display-Knöpfe (Regelwerk P20) und Klick-Rückmeldung (P21): Farbe je Aufgabe, ein gemeinsamer Lichtstreifen für alle Knöpfe einer Seite. */
 (function () {
   'use strict';
   // Farbe nach Aufgabe: Wörter im Knopftext oder Klassen entscheiden. Ein festes data-tone im HTML hat Vorrang.
@@ -36,4 +36,12 @@
     window.addEventListener('resize', queue);
     document.addEventListener('transitionend', queue, true);
   });
+  // Klick-Rückmeldung (Regelwerk P21): erst beim Loslassen, kurz sichtbar
+  const TAP = '.btn, .chip, .nav-item, summary, .gig-head, .ag-row, .cl-ib, .tt-row, .quick-btn, .sl-card, .bov-card, .seg button, .x-tile';
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest(TAP);
+    if (!el || el.disabled) return;
+    el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap');
+    clearTimeout(el._tapT); el._tapT = setTimeout(() => el.classList.remove('tap'), 180);
+  }, true);
 })();

@@ -1,4 +1,4 @@
-/*! StageMate v0.6.14 · Build 93 · 2026-11-27 */
+/*! StageMate v0.6.21 · Build 100 · 2026-12-02 */
 /* StageMate – Nutzungsbedingungen und Datenschutzerklärung
  * Vorlage, keine Rechtsberatung. Bei Änderungen LEGAL_VERSION anpassen:
  * dann müssen alle Benutzer die neue Fassung erneut akzeptieren.
@@ -96,4 +96,11 @@ const LEGAL_PRIVACY = `
 
 <h4>11. Änderungen</h4>
 <p>Diese Erklärung kann angepasst werden. Es gilt die jeweils in StageMate angezeigte Fassung.</p>
+`;
+
+// Schriften (Regelwerk P59). Eigener Reiter, damit LEGAL_VERSION unverändert bleibt.
+const LEGAL_FONTS = `
+<h4>Schriften</h4>
+<p><b>Logo-Schrift:</b> Hypik von Matt Cole Wilson, <a href="https://mattcolewilson.com/resources" target="_blank" rel="noopener">https://mattcolewilson.com/resources</a>. Der Schriftzug und das Kürzel «SM» sind daraus als Bild erstellt.</p>
+<p><b>Text-Schrift:</b> Inter von Rasmus Andersson (SIL Open Font License), geladen über Google Fonts.</p>
 `;

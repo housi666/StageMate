@@ -1,4 +1,4 @@
-/*! StageMate v0.6.14 · Build 93 · 2026-11-27 */
+/*! StageMate v0.6.21 · Build 100 · 2026-12-02 */
 /* StageMate – App-Logik (Oberfläche, Register, Rechte) */
   // Version, Build und Changelog kommen aus js/version.js
   document.querySelectorAll('[data-app-version]').forEach(n => { n.textContent = APP_VERSION; n.title = `${APP_PHASE} · Build ${APP_BUILD} · ${APP_BUILD_DATE}`; });
@@ -830,10 +830,11 @@
   function openLegal(tab) {
     const show = t => {
       document.querySelectorAll('[data-legal-tab]').forEach(b => b.classList.toggle('on', b.dataset.legalTab === t));
-      $('legalBody').innerHTML = t === 'privacy' ? LEGAL_PRIVACY : LEGAL_TERMS;
+      $('legalBody').innerHTML = t === 'privacy' ? LEGAL_PRIVACY : t === 'fonts' ? LEGAL_FONTS : LEGAL_TERMS;
       $('legalBody').scrollTop = 0;
+      $('legalVer').hidden = t === 'fonts';
     };
-    show(tab === 'privacy' ? 'privacy' : 'terms');
+    show(tab === 'privacy' || tab === 'fonts' ? tab : 'terms');
     $('legalVer').textContent = 'Fassung vom ' + LEGAL_VERSION.split('-').reverse().join('.');
     $('legalModal').classList.remove('hidden');
     if (!openLegal.bound) {
@@ -1133,13 +1134,16 @@
   });
 
   // ----- Vor / Zurück (wie im Browser) -----
-  const navHist = []; let navPos = -1, navSilent = false;
+  // Seit v0.6.20 mit dem Browser-Verlauf verbunden: Maustasten Vor/Zurück, Alt+Pfeil, Browser-Knöpfe und Zurück-Geste am Handy
+  const navHist = []; let navPos = -1, navSilent = false, navId = 0;
   function navRecord(page) {
     if (navSilent) return;
     const e = { page, band: inHub ? null : currentBand, hub: inHub };
     const cur = navHist[navPos];
     if (cur && cur.page === e.page && cur.band === e.band && cur.hub === e.hub) return;
+    e.id = ++navId;
     navHist.splice(navPos + 1); navHist.push(e); if (navHist.length > 50) navHist.shift(); navPos = navHist.length - 1;
+    try { if (navId === 1) history.replaceState({ smNav: e.id }, ''); else history.pushState({ smNav: e.id }, ''); } catch (err) {}
     navButtons();
   }
   function navButtons() { $('navBack').disabled = navPos <= 0; $('navFwd').disabled = navPos >= navHist.length - 1; }
@@ -1152,9 +1156,15 @@
       else showPage(e.page);
     } finally { navSilent = false; navButtons(); }
   }
-  $('navBack').addEventListener('click', () => navGo(-1));
-  $('navFwd').addEventListener('click', () => navGo(1));
-  $('setlistBack').addEventListener('click', () => { if (navPos > 0) navGo(-1); else showPage('overview'); });
+  // Knöpfe gehen über den Browser-Verlauf, damit beide gleich bleiben; popstate führt die Seite nach
+  $('navBack').addEventListener('click', () => { if (navPos > 0) history.back(); });
+  $('navFwd').addEventListener('click', () => { if (navPos < navHist.length - 1) history.forward(); });
+  $('setlistBack').addEventListener('click', () => { if (navPos > 0) history.back(); else showPage('overview'); });
+  window.addEventListener('popstate', ev => {
+    const id = ev.state && ev.state.smNav; if (!id) return;
+    const i = navHist.findIndex(x => x.id === id);
+    if (i >= 0 && i !== navPos) navGo(i - navPos);
+  });
   function showPage(page) {
     if (page === 'profile' || page === 'settings') {
       if (!inHub) { enterHub(); }
@@ -3117,9 +3127,9 @@
   }
   // ==DOCX-PDF-END
   // ================= Export (v0.6.2): ein Fenster für alle Seiten =================
-  // Gleiche Dateinamen überall: Bereich_Name[_Datum].ext, z. B. Setlist_Bergfest-Interlaken_2026-12-08.pdf
+  // Gleiche Dateinamen überall: Bereich_Name[_Datum]_Version.ext, z. B. Setlist_Bergfest-Interlaken_2026-12-08_v0.6.16.pdf (Regelwerk E4)
   const xSlug = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 50);
-  function xFile(area, name, date, ext) { return [area, xSlug(name), date ? xSlug(date) : ''].filter(Boolean).join('_') + '.' + ext; }
+  function xFile(area, name, date, ext) { return [area, xSlug(name), date ? xSlug(date) : ''].concat(APP_VERSION).filter(Boolean).join('_') + '.' + ext; }
   async function xSave(filename, data, type) {
     const res = await Data.saveFile({ filename, data, type: type || (data instanceof Blob ? data.type : 'text/plain;charset=utf-8') });
     if (res === 'saved' || res === 'browser') flash('Exportiert: ' + filename);
@@ -6885,7 +6895,7 @@
     const t = {
       team: [
         T('👆', 'Mitglieder auf- und zuklappen', 'Tippe auf ein Mitglied, um Rollen, Kontakt und Rechte zu sehen. Oben rechts gibt es „Alle aufklappen“ und „Alle zuklappen“.'),
-        T('🔑', 'Einladungscode', 'Kopiere den 6-stelligen Code der Band und gib ihn weiter. Neue Mitglieder geben ihn bei der Registrierung ein.'),
+        T('🔑', 'Einladungscode', 'Kopiere den 6-stelligen Code der Band und gib ihn weiter. Neue Mitglieder treten damit auf ihrem Startbildschirm unter „Deine Bands“ → „Band beitreten“ bei.'),
         T('📇', 'Kontaktangaben', 'Beim aufgeklappten Mitglied stehen E-Mail und Telefon – aber nur, wenn die Person sie für diese Band freigegeben hat (in ihren Einstellungen unter „Kontaktangaben“).'),
         T('🎭', 'Rollen zuweisen', 'Im aufgeklappten Mitglied klickst du die passenden Rollen an. Ein Mitglied kann mehrere Rollen haben.', roles),
         T('🧭', 'Rolle „Organisation“', 'Mitglieder mit dieser Rolle dürfen Rollen zuweisen, die verfügbaren Rollen, die Termin-Kategorien und das Bandlogo bearbeiten.', roles),
@@ -6920,6 +6930,7 @@
         T('🗓️', 'Ansicht wählen', 'Oben zwischen Tag, Woche, Monat und Jahr umschalten – antippen oder die Markierung mit dem Finger seitlich schieben – oder mit den Tasten D, W, M und J. Die zuletzt gewählte Ansicht bleibt gespeichert.'),
         T('↔️', 'Blättern', 'Mit den Pfeilen ‹ ›, den Pfeiltasten ← → oder seitlich über den Kalender wischen. „Heute“ (Taste T) springt zurück.'),
         T('📅', 'Jahresansicht', 'Ein Klick wählt einen Tag aus – unten siehst du seine Termine. Ein Doppelklick auf einen Tag oder einen Monat öffnet den Monat.'),
+        T('🎌', 'Sonn- und Feiertage', 'In der Monats- und Jahresansicht sind Sonntage und allgemeine Schweizer Feiertage rot. Fährst du über einen Feiertag, steht sein Name im Hinweis. Kantonale Feiertage fehlen noch.'),
         T('🌈', 'Farbige Tage', 'In der Jahresansicht sind Tage mit Terminen in der Farbe ihrer Kategorie eingefärbt. Wechselt die Farbe langsam, gibt es an diesem Tag Termine aus mehreren Kategorien.'),
         T('🗂️', 'Monatsansicht', 'Termine stehen als farbige Einträge im Tag. Ein Klick auf einen Tag wählt ihn aus – unten siehst du seine Termine. Ein Doppelklick auf den Tag oder ein Klick auf die Kalenderwoche (KW) öffnet die Woche; ein Klick auf einen Termin öffnet ihn.'),
         T('📆', 'Tagesansicht', 'Zeigt einen Tag von 00:00 bis 24:00 Uhr – pro Kategorie eine eigene Spalte, von links nach rechts nach der frühesten Uhrzeit sortiert. Bei Gigs erscheint automatisch der Zeitplan – Get In, Aufbau, Soundcheck, Linecheck und Gig – als einzelne Abschnitte. Ein Klick auf einen Abschnitt öffnet den Gig. Mit ‹ › blätterst du Tag für Tag (Taste D öffnet die Tagesansicht).'),
@@ -6985,21 +6996,20 @@
         T('💰', 'Finanzen', 'Hier erfasst ihr Einnahmen und Ausgaben der Band. Oben siehst du Einnahmen, Ausgaben und den Saldo des gewählten Jahres, darunter die Aufteilung nach Kategorie.'),
         T('➕', 'Eintrag erfassen', '„+ Einnahme“ oder „− Ausgabe“: Betrag in CHF, Datum, optional die Zeit, Bezeichnung, Kategorie, optional einen Gig verknüpfen und eine Notiz. Ein Klick auf einen Eintrag öffnet ihn zum Bearbeiten oder Löschen.', finCanEdit()),
         T('📅', 'Jahr wählen', 'Oben links wählst du das Jahr. Die Einträge sind nach Monat gruppiert, die neusten oben.'),
-        T('📤', 'Export', '„⤓ Exportieren“ oben öffnet das Export-Fenster: PDF mit Summen oder CSV für Excel, jeweils für das gewählte Jahr. Der Dateiname enthält Band und Jahr.'),
+        T('📤', 'Export', '„⤓ Exportieren“ oben öffnet das Export-Fenster: PDF mit Summen oder CSV für Excel, jeweils für das gewählte Jahr. Der Dateiname enthält Band, Jahr und die Versionsnummer.'),
         T('🔒', 'Rechte', 'Ohne besondere Einstellung dürfen Mitglieder die Finanzen nur ansehen. Bearbeiten kann, wer vom Admin unter „Verwaltung“ das Recht „Bearbeiten“ für Finanzen bekommt – der Admin selbst immer.'),
         T('👀', 'Nur lesen', 'Du hast für die Finanzen nur Leserechte – du siehst alles, kannst aber nichts ändern.', !finCanEdit()),
       ],
       profile: [
-        T('🎸', 'Zu deinen Bands', 'Bist du nur in einer Band, führt „Zu deinen Bands“ im Sortiermenü der Checkliste hierher – der Bereich zum Beitreten oder Gründen leuchtet kurz auf.'),
         T('🖼️', 'Profilbild', 'Bild hinzufügen, ändern oder löschen. Es wird zugeschnitten und erst mit „Speichern“ übernommen. Ob andere es sehen, stellst du unter Einstellungen → Sichtbarkeit ein.'),
         T('👤', 'Persönliche Angaben', 'Nickname, Vorname, Nachname und Telefon. In der Web-Version fragt StageMate beim Speichern nach deinem Passwort. Der Nickname muss eindeutig sein.'),
         T('🆔', 'PUID', 'Deine feste ID. „PUID anzeigen“ blendet sie ein, ein zweiter Klick wieder aus.'),
-        T('🔽', 'Bereiche zuklappen', 'Ein Klick auf „Persönliche Angaben“ oder „Weitere Band hinzufügen“ klappt den Bereich zu oder auf.'),
+        T('🔽', 'Bereiche zuklappen', 'Ein Klick auf „Persönliche Angaben“ oder „Konto“ klappt den Bereich zu oder auf. Oben gibt es „Alle aufklappen“ und „Alle zuklappen“.'),
         T('👁', 'Sichtbarkeit', '„Sichtbarkeitseinstellungen“ unten im Profil führt direkt zu allen Sichtbarkeiten in den Einstellungen.'),
-        T('📜', 'Rechtliches', 'Nutzungsbedingungen und Datenschutzerklärung findest du unten im Profil und in den Einstellungen.'),
+        T('📜', 'Rechtliches', 'Nutzungsbedingungen und Datenschutzerklärung findest du unten im Profil und in den Einstellungen. Im Fenster gibt es zusätzlich den Reiter „Schriften“ mit den verwendeten Schriften und ihren Quellen.'),
         T('🔐', 'Konto', 'Web-Version: Passwort ändern oder Konto löschen. Gründer/Admins lösen vorher ihre Band auf.'),
         T('🎭', 'Rollen', 'Deine Rollen legen der Admin und Mitglieder mit „Organisation“ fest – im Profil werden sie nicht geändert.'),
-        T('🎸', 'Weitere Band', '„Band beitreten“ mit dem Band-Code (6 Zeichen) oder deinem persönlichen Code (8 Zeichen) – oder „Neue Band gründen“. Wer gründet, ist Admin.'),
+        T('🎸', 'Weitere Band', 'Bands gibt es nicht im Profil: Auf dem Startbildschirm unter „Deine Bands“ trittst du einer Band bei oder gründest eine.'),
         T('💾', 'Speichern', 'Offene Änderungen zeigt der orange Hinweis oben – dort kannst du speichern oder verwerfen.'),
       ],
       home: [
@@ -7010,7 +7020,7 @@
         T('🎤', 'Dein nächster Gig', 'Zeigt den nächsten Gig aus allen deinen Bands (bis ein Jahr voraus) mit Countdown, Ort und Zeitplan. „Gig öffnen“ springt direkt zum Gig in der Band.'),
         T('📅', 'Deine Termine', '„Deine nächsten Termine“ zeigt Gigs und Termine aller deiner Bands der nächsten 60 Tage. Ein Klick öffnet den Termin in der Band.'),
         T('☑️', 'Deine Checklisten-Punkte', 'Alle offenen Punkte, die du in irgendeiner Band übernommen hast – mit Band, was und wann.'),
-        T('➕', 'Band beitreten, gründen, suchen', 'Unter „Deine Bands“: „Band beitreten“ mit Code, „Band gründen“ oder „Band suchen“ nach Name oder Tag.'),
+        T('➕', 'Band beitreten, gründen, suchen', 'Unter „Deine Bands“: „Band beitreten“ mit dem Band-Code (6 Zeichen) oder deinem persönlichen Code (8 Zeichen), „Band gründen“ (wer gründet, ist Admin) oder „Band suchen“ nach Name oder Tag. Bist du nur in einer Band, führt „Zu deinen Bands“ im Sortiermenü der Checkliste ebenfalls hierher.'),
         T('🟣', 'Dein Status', 'Oben rechts wählst du deinen Status: Automatisch (hier Privat, auf der Bandseite Online), Online, Privat oder Offline. Hier auf der Übersicht bist du in keiner Band online.'),
         T('👤', 'Profil und Einstellungen', 'Gibt es nur hier auf der persönlichen Übersicht – nicht auf der Bandseite.'),
         T('↩️', 'Zurück hierher', 'Auf einer Bandseite führt „Zurück zum Startbildschirm“ unten links wieder hierher. So wechselst du die Band.'),
@@ -7022,6 +7032,7 @@
         T('👁', 'Sichtbarkeit', 'Alle persönlichen Sichtbarkeiten an einem Ort: Profilbild (aus = andere sehen es verschwommen mit Schloss) und pro Band E-Mail und Telefon. Logo, Name und Tag der Band stellt der Admin unter „Verwaltung → Band“ ein – auf einer Bandseite führt „Zur Verwaltung“ direkt dorthin.'),
         T('📜', 'Rechtliches', 'Ganz unten: Nutzungsbedingungen und Datenschutzerklärung.'),
         T('⇅', 'Checkliste sortieren', 'Ordnet Checklisten, Reiter und Unterreiter für dich: nach persönlichem Status, Bandstatus, Termin (kommende zuerst), Alphabet oder manuell. Gilt nach dem Speichern für alle Bands – bis du in der Registerkarte „Checkliste“ über „⇅“ später für eine Band eine eigene wählst. Bands mit eigener Sortierung stehen darunter und lassen sich „zurücksetzen“. Nur bei „Manuell“ kannst du Reiter selbst verschieben.'),
+        T('🥗', 'Ernährung und Allergien', 'Freiwillig: ankreuzen, was du nicht isst oder nicht verträgst, dazu ein freies Feld. Nur mit dem Haken „Für die Verpflegung meiner Bands verwenden“ fliesst es als anonyme Zusammenfassung ohne Namen in die Verpflegung deiner Bands.'),
         T('🌓', 'Darstellung', 'Hell, Dunkel oder Automatisch (folgt der Einstellung deines Geräts). Die Wahl wird gleich als Vorschau angezeigt und gilt nach dem Speichern für diesen Browser.'),
         T('💾', 'Speichern', 'Änderungen in den Einstellungen gelten erst nach „Speichern“ – wie in der Verwaltung. Solange etwas offen ist, steht oben ein oranger Hinweis mit „Speichern“ und „Verwerfen“, auch wenn du die Seite wechselst.'),
       ],
@@ -7072,8 +7083,8 @@
       { icon: '◀️', title: 'Seitenleiste einklappen', text: 'Ganz unten „Einklappen“ – dann bleiben nur die Symbole sichtbar.' },
       { icon: '📱', title: 'Auf dem Handy', text: 'Vom linken Rand nach rechts wischen öffnet die Seitenleiste, nach links wischen oder daneben tippen schliesst sie. Solange sie offen ist, ist der Rest gesperrt.' },
       { icon: '💡', title: 'Tipps', text: 'Der Knopf „Tipps“ (auf der Bandseite unten links, auf der persönlichen Übersicht oben in der Kopfzeile) zeigt immer die Tipps zur Seite, auf der du gerade bist.' },
-      { icon: '⚙️', title: 'Einstellungen', text: 'Auf der persönlichen Übersicht: Darstellung (Hell, Dunkel, Automatisch), Mauszeiger, Uhr & Datum, Sichtbarkeit und die Sortierung der Checkliste.' },
-      { icon: '🟣', title: 'Status', text: 'Oben rechts: Automatisch (Übersicht = Privat, Bandseite = Online), Online, Privat oder Offline. Bei „Offline“ sehen dich deine Bands als offline.' },
+      { icon: '⚙️', title: 'Einstellungen', text: 'Auf der persönlichen Übersicht: Darstellung (Hell, Dunkel, Automatisch), Mauszeiger, Uhr & Datum, Sichtbarkeit, Ernährung und Allergien und die Sortierung der Checkliste.' },
+      { icon: '🟣', title: 'Status', text: 'Auf der Bandseite am Computer unter der Uhr oben links, sonst (Startbildschirm, Handy, eingeklappte Seitenleiste) oben rechts: Automatisch (Übersicht = Privat, Bandseite = Online), Online, Privat oder Offline. Bei „Offline“ sehen dich deine Bands als offline.' },
       { icon: '🚧', title: 'Alpha', text: 'StageMate ist in der Alpha-Phase und verändert sich laufend. Geplant: Beta ab 0.7.0, Prerelease ab 0.9.0, Release mit 1.0.0. Die Versionsnummer steht ganz unten links; der Hinweis erscheint auf dem Anmeldebildschirm und lässt sich über das Abzeichen „Alpha“ wieder öffnen.' },
       { icon: '💡', title: 'Vorschau', text: 'Bei Uhr & Datum, Profilbild, Kontaktangaben, Band-Sichtbarkeit und Band-Tag steht eine kleine Glühbirne. Darüberfahren oder antippen zeigt, wie es aussehen wird.' },
       { icon: '⏪', title: 'Vor und Zurück', text: 'Oben links neben dem Seitentitel: ‹ führt zur vorherigen Seite, › wieder vorwärts – wie im Browser.' },
@@ -7081,12 +7092,14 @@
       { icon: '💬', title: 'Support', text: 'Unten links „Support“ öffnet ein Fenster mit den Links zu Instagram und TikTok (housi_666) – für Fragen, Probleme oder Ideen.' },
       { icon: '🔍', title: 'Bilder gross ansehen', text: 'Ein Klick auf ein Profilbild oder Bandlogo zeigt es gross an. Verborgene Bilder sind verschwommen und mit einem Schloss markiert.' },
       { icon: '🙈', title: 'Profilbild verbergen', text: 'Unter Einstellungen → Sichtbarkeit „Profilbild für andere sichtbar“ ausschalten. Andere sehen dann nur noch ein verschwommenes Bild mit Schloss.' },
-      { icon: '💰', title: 'Finanzen', text: 'Einnahmen und Ausgaben der Band erfassen (Gage, Merch, Proberaum …), pro Jahr mit Summen und CSV-Export. Bearbeiten dürfen Admin und Mitglieder mit der Rolle „Finanzen“; alle anderen sehen nur.' },
+      { icon: '💰', title: 'Finanzen', text: 'Einnahmen und Ausgaben der Band erfassen (Gage, Merch, Proberaum …), pro Jahr mit Summen, Export als PDF oder CSV. Bearbeiten darf der Admin und wer unter „Verwaltung“ das Recht „Bearbeiten“ für Finanzen hat; alle anderen sehen nur.' },
       { icon: '🏠', title: 'Ablauf', text: 'Anmelden → persönliche Übersicht → Band wählen → Bandseite. Über „Zurück zum Startbildschirm“ kommst du wieder auf die Übersicht.' },
+      { icon: '📤', title: 'Exportieren', text: '„⤓ Exportieren“ oben auf jeder Seite öffnet das Export-Fenster. Jedes Format sagt kurz, wofür es gut ist. Der Dateiname enthält Bereich, Name, Datum und die Versionsnummer, z. B. Setlist_Bergfest_2026-12-08_' + APP_VERSION + '.pdf.' },
+      { icon: '🎨', title: 'Farben', text: 'Jeder Bereich hat seine Farbe (Kalender Blau, Gigs Bernstein, Checkliste Grün, Finanzen Petrol, Setlist Violett, Songs Magenta, Timetable Indigo, Verwaltung Pink). Knöpfe zeigen ihre Aufgabe: Grün speichern und hinzufügen, Rot löschen, Blau exportieren, Violett Import und Sonderfunktionen, Petrol bearbeiten und auswählen, Grau abbrechen und zurück.' },
       { icon: '📝', title: 'Changelog', text: 'Neben „Nutzungsbedingungen“ und „Datenschutz“ öffnet „Changelog“ alle Änderungen – verschachtelt nach Version (0 → 0.3 → v0.3.6), jede Version einzeln aufklappbar.' },
       { icon: '👁', title: 'Passwort ansehen', text: 'Das Auge im Passwortfeld gedrückt halten – solange du drückst, siehst du das Passwort im Klartext.' },
       { icon: '🔐', title: 'Konto', text: 'Web-Version: Auf der persönlichen Übersicht unter „Profil“ → „Konto“ änderst du dein Passwort oder löschst dein Konto. Gründer/Admins lösen vorher ihre Band auf.' },
-      { icon: '📜', title: 'Nutzungsbedingungen & Datenschutz', text: 'Findest du im Profil, in den Einstellungen, auf der Anmeldeseite und im Support-Fenster. Bei einer neuen Fassung musst du sie beim nächsten Anmelden erneut akzeptieren.' },
+      { icon: '📜', title: 'Nutzungsbedingungen & Datenschutz', text: 'Findest du im Profil, in den Einstellungen, auf der Anmeldeseite und im Support-Fenster. Bei einer neuen Fassung musst du sie beim nächsten Anmelden erneut akzeptieren. Der Reiter „Schriften“ nennt die verwendeten Schriften und ihre Quellen.' },
     ];
     cat('Allgemein', '💡', general, false);
     $('tipsModal').classList.remove('hidden');

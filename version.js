@@ -1,16 +1,40 @@
-/*! StageMate v0.6.14 · Build 93 · 2026-11-27 */
+/*! StageMate v0.6.21 · Build 100 · 2026-12-02 */
 /* StageMate – Version, Build und Changelog
  * Wird von bump.sh automatisch angepasst (APP_VERSION, APP_BUILD, APP_BUILD_DATE).
  * Versionsregel: kleine Änderung = letzte Zahl +1, grössere Änderung = mittlere Zahl +1,
  * die erste Zahl bestimmt Housi.
  */
-const APP_VERSION = 'v0.6.14';
-const APP_BUILD = 93;
-const APP_BUILD_DATE = '2026-11-27';
+const APP_VERSION = 'v0.6.21';
+const APP_BUILD = 100;
+const APP_BUILD_DATE = '2026-12-02';
 const APP_PHASE = 'Alpha';
 
 // Neueste Version zuerst. Typen: neu | besser | fix | intern
 const APP_CHANGELOG = [
+  { version: 'v0.6.21', date: '2026-12-02', items: [
+    { type: 'intern', text: 'Manifest und Icons mit neuer Cache-Kennung, damit Android das neue Icon holt.' }
+  ] },
+  { version: 'v0.6.20', date: '2026-11-29', items: [
+    { type: 'besser', text: 'Vor und Zurück funktionieren jetzt auch mit den seitlichen Maustasten, Alt+Pfeil, den Knöpfen des Browsers und der Zurück-Geste am Handy, gleich wie ‹ und › oben links.' }
+  ] },
+  { version: 'v0.6.19', date: '2026-11-29', items: [
+    { type: 'besser', text: 'Tipps nachgeführt: Band beitreten und gründen nur auf dem Startbildschirm, Einladungscode, Status-Platz, Finanzen-Rechte, Ernährung und Allergien in den Einstellungen.' },
+    { type: 'neu', text: 'Neue Tipps: Sonn- und Feiertage im Kalender, Exportieren mit Versionsnummer im Dateinamen, Farben der Bereiche und Knöpfe, Reiter „Schriften“.' }
+  ] },
+  { version: 'v0.6.18', date: '2026-11-29', items: [
+    { type: 'besser', text: 'Akzentfarbe als Farbverlauf wie im Schriftzug (Bernstein, Pink, Violett, Blau, Petrol): gewählte Elemente, Schalter, Abzeichen, Kalendertag, Ränder beim Überfahren und Klicken, Rand von Eingabefeldern. Texte und Symbole bleiben einfarbig.' }
+  ] },
+  { version: 'v0.6.17', date: '2026-11-29', items: [
+    { type: 'besser', text: 'Klick-Rückmeldung erst beim Loslassen: Rand und Text leuchten kurz in der Akzentfarbe, der Text rutscht 1 px nach unten. Gilt für alle Knöpfe und klickbaren Flächen, jetzt auch die Export-Kacheln.' }
+  ] },
+  { version: 'v0.6.16', date: '2026-11-29', items: [
+    { type: 'neu', text: 'Neues Logo in der Schrift Hypik: Schriftzug „StageMate“ auf Anmeldeseite und Startbildschirm, Kürzel „SM“ im Icon (Browser-Tab, Handy-Startbildschirm, Logo in der App). Farbverlauf bleibt.' },
+    { type: 'neu', text: 'Rechtliches: neuer Reiter „Schriften“ mit Quellenhinweis zu Hypik (Matt Cole Wilson) und Inter.' }
+  ] },
+  { version: 'v0.6.15', date: '2026-11-29', items: [
+    { type: 'besser', text: 'Exportierte Dateien tragen die Versionsnummer im Namen, z. B. Setlist_Bergfest-Interlaken_2026-12-08_v0.6.15.pdf.' },
+    { type: 'intern', text: 'Schrift Inter nur noch bis Gewicht 700 (vorher teils 800, das der Browser nur nachgeahmt hat): grosse Uhr, Kalendertage, Finanzzahlen, Bühnenmodus, Alpha-Abzeichen.' }
+  ] },
   { version: 'v0.6.14', date: '2026-11-27', items: [
     { type: 'besser', text: 'Icon und Logo „SM“ bunt: derselbe Farbverlauf wie der Schriftzug, auf dunklem Grund (Browser-Tab, Handy-Startbildschirm, Logo in der App).' }
   ] },

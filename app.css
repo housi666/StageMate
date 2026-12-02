@@ -1,4 +1,4 @@
-/*! StageMate v0.6.14 · Build 93 · 2026-11-27 */
+/*! StageMate v0.6.21 · Build 100 · 2026-12-02 */
   :root {
     --sidebar-w: 248px;
     --sidebar-w-collapsed: 68px;
@@ -327,7 +327,7 @@
   .ov-when { font-size: 14px; font-weight: 600; }
   .ov-sub { font-size: 13px; color: var(--muted); }
   .ov-empty { font-size: 14px; color: var(--muted); margin: auto 0; }
-  .ov-face { font-size: 40px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ov-face { font-size: 40px; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
   .ov-face.analog { display: flex; justify-content: center; }
   .ov-digi-small { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
   .ov-date { font-size: 15px; font-weight: 600; }
@@ -622,7 +622,7 @@
   .cal-dayview { display: grid; grid-template-columns: 52px 1fr; }
   .cal-dhead { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
   .cal-dhead .wd { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-  .cal-dhead .dn { font-size: 24px; font-weight: 800; }
+  .cal-dhead .dn { font-size: 24px; font-weight: 700; }
   .cal-dhead .dm { font-size: 13px; color: var(--muted); }
   .cal-dhead.today .dn { color: var(--accent); }
   .cal-dcol { cursor: default; }
@@ -663,7 +663,7 @@
     0%, 100% { background: transparent; box-shadow: none; }
     50% { background: rgba(232,163,61,.25); box-shadow: 0 0 0 2px var(--accent), 0 0 16px 2px rgba(232,163,61,.45); color: #fff; }
   }
-  .alpha-badge { margin-left: auto; align-self: center; border: 1px solid rgba(232,163,61,.6); background: rgba(232,163,61,.14); color: var(--accent); font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .alpha-badge { margin-left: auto; align-self: center; border: 1px solid rgba(232,163,61,.6); background: rgba(232,163,61,.14); color: var(--accent); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
   .alpha-badge:hover { background: rgba(232,163,61,.24); }
   .alpha-modal { max-width: 460px; text-align: left; }
   .alpha-modal .alpha-ic { font-size: 34px; line-height: 1; margin-bottom: 8px; }
@@ -717,7 +717,7 @@
   .gig-head:hover { background: var(--surface-2); }
   .gig-date { width: 56px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1; padding: 6px 0; border-radius: 10px; background: color-mix(in srgb, var(--c) 14%, transparent); }
   .gd-wd { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-  .gd-d { font-size: 22px; font-weight: 800; color: var(--c); }
+  .gd-d { font-size: 22px; font-weight: 700; color: var(--c); }
   .gd-m { font-size: 11px; font-weight: 600; color: var(--muted); }
   .gig-info { flex: 1; min-width: 0; }
   .gig-title { font-weight: 700; font-size: 15.5px; }
@@ -771,7 +771,7 @@
   .fin-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; border-top: 4px solid var(--muted); }
   .fin-card.in, .fin-card.pos { border-top-color: #16a34a; } .fin-card.out, .fin-card.neg { border-top-color: var(--error); }
   .fin-card .fk { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .fin-card .fv { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .fin-card .fv { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .fin-card.neg .fv { color: var(--error); } .fin-card.pos .fv { color: #16a34a; }
   .fin-card .fs { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .fin-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -790,7 +790,7 @@
   .fin-rt { font-weight: 600; font-size: 14px; }
   .fin-rs, .fin-rn { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .fin-rn { font-style: italic; }
-  .fin-ra { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: #16a34a; }
+  .fin-ra { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: #16a34a; }
   .fin-row.out .fin-ra { color: var(--error); }
   .fin-type { margin-bottom: 14px; }
   #finType button[data-t="in"].on { border-color: #16a34a; background: rgba(22,163,74,.1); color: #15803d; }
@@ -931,7 +931,7 @@
   .flash-hl { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow .3s; }
   .ev-cl-toggle { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
   .ev-cl-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .ev-cl-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: transparent; font-weight: 800; font-size: 14px; flex: none; transition: all .15s; }
+  .ev-cl-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: transparent; font-weight: 700; font-size: 14px; flex: none; transition: all .15s; }
   .ev-cl-toggle input:checked + .ev-cl-box { background: #16a34a; border-color: #16a34a; color: #fff; }
   .ev-cl-toggle input:focus-visible + .ev-cl-box { box-shadow: 0 0 0 3px var(--accent); }
   .ev-cl-toggle input:disabled ~ * { opacity: .6; }
@@ -1585,7 +1585,7 @@
   .slc-name { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .slc-gig, .slc-meta { font-size: 13px; color: var(--muted); }
   .slc-warn { font-size: 12.5px; font-weight: 700; color: #000; background: #ef4444; border-radius: 8px; padding: 2px 8px; align-self: flex-start; margin-top: 4px; }
-  .sl-dupbtn { border: none; border-radius: 12px; padding: 10px 16px; font: inherit; font-weight: 800; letter-spacing: .03em; cursor: default; align-self: stretch; }
+  .sl-dupbtn { border: none; border-radius: 12px; padding: 10px 16px; font: inherit; font-weight: 700; letter-spacing: .03em; cursor: default; align-self: stretch; }
   .sl-dupbtn.off { background: #6b7280; color: #fff; }
   .sl-dupbtn.on { background: #ef4444; color: #000; cursor: pointer; }
   .sl-dupbtn.on:hover { background: #dc2626; }
@@ -1667,7 +1667,7 @@
 .stage-ov { position: fixed; inset: 0; z-index: 9999; background: #000; color: #fff; display: flex; flex-direction: column; padding: 16px; }
 .stage-top { font-size: 14px; color: #aaa; text-align: center; }
 .stage-main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; cursor: pointer; overflow: auto; }
-.stage-t { font-size: clamp(36px, 9vw, 110px); font-weight: 800; line-height: 1.1; }
+.stage-t { font-size: clamp(36px, 9vw, 110px); font-weight: 700; line-height: 1.1; }
 .stage-s { font-size: clamp(18px, 3.5vw, 40px); color: #cfcfcf; }
 .stage-n { font-size: clamp(16px, 3vw, 32px); color: #e8a33d; white-space: pre-wrap; }
 .stage-next { text-align: center; font-size: clamp(16px, 2.6vw, 28px); color: #aaa; padding: 10px 0; }
@@ -1734,27 +1734,25 @@
 .btn.btn.btn {
   --sh: calc(var(--sh-t) - var(--shx, 0px));
   position: relative; overflow: hidden;
-  background:
+  --btn-bg:
     linear-gradient(120deg, transparent calc(var(--sh) - 38px), rgba(255,255,255,.30) var(--sh), transparent calc(var(--sh) + 38px)),
     linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.05) 48%, rgba(255,255,255,0) 50%),
     linear-gradient(180deg, color-mix(in srgb, var(--tone) 34%, #15161c) 0%, color-mix(in srgb, var(--tone) 14%, #0c0d11) 100%);
+  background: var(--btn-bg);
   border: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
   color: color-mix(in srgb, var(--tone) 38%, #ffffff);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(0,0,0,.35);
   text-shadow: 0 1px 1px rgba(0,0,0,.45);
   transition: border-color .12s, color .12s, filter .12s;
 }
-.btn.btn.btn:hover { filter: brightness(1.14); background:
-    linear-gradient(120deg, transparent calc(var(--sh) - 38px), rgba(255,255,255,.30) var(--sh), transparent calc(var(--sh) + 38px)),
-    linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.05) 48%, rgba(255,255,255,0) 50%),
-    linear-gradient(180deg, color-mix(in srgb, var(--tone) 34%, #15161c) 0%, color-mix(in srgb, var(--tone) 14%, #0c0d11) 100%); }
+.btn.btn.btn:hover { filter: brightness(1.14); background: var(--btn-bg); }
 .btn.btn.btn:disabled { opacity: .5; filter: grayscale(.4); }
 @media (prefers-reduced-motion: reduce) { :root { animation: none; } }
 
-/* Klick-Animation: Rand und Text in der Akzentfarbe, Knopf 1 px nach unten; gilt für alle klickbaren Knöpfe und Flächen */
-.btn.btn.btn:active { border-color: var(--accent); color: var(--accent); transform: translateY(1px); }
-.chip:active, .nav-item:active, summary:active, .gig-head:active, .ag-row:active, .cl-ib:active, .tt-row:active, .quick-btn:active, .sl-card:active, .bov-card:active, .seg button:active {
-  border-color: var(--accent); color: var(--accent);
+/* Klick-Rückmeldung (Regelwerk P21): Rand und Text in der Akzentfarbe, Text 1 px nach unten; ausgelöst beim Loslassen (Klasse .tap aus shine.js) */
+.btn.btn.btn.tap { border-color: var(--accent); color: var(--accent); transform: translateY(1px); }
+.chip.tap, .nav-item.tap, summary.tap, .gig-head.tap, .ag-row.tap, .cl-ib.tap, .tt-row.tap, .quick-btn.tap, .sl-card.tap, .bov-card.tap, .seg button.tap, .x-tile.tap {
+  border-color: var(--accent); color: var(--accent); transform: translateY(1px);
 }
 
 /* v0.6.1 Sonn- und Feiertage im Kalender (Monat und Jahr) */
@@ -1786,15 +1784,14 @@
 .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .x-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 4px; text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font-family: inherit; cursor: pointer; }
 .x-tile:hover { border-color: var(--accent); }
-.x-tile:active { border-color: var(--accent); color: var(--accent); }
 .x-ico { font-size: 20px; grid-row: 1; }
 .x-l { font-weight: 700; font-size: 14px; align-self: center; }
 .x-d { grid-column: 1 / -1; font-size: 12px; color: var(--muted); line-height: 1.35; }
 .sl-actions { margin-top: 16px; }
-/* v0.6.2 Schriftzug StageMate (Schrift Over There, als Pfad; aus dem anderen Chat übernommen) */
-.wordmark { display: block; height: 22px; width: 136px; max-width: none; flex: none; color: #fff; }
-.hero-brand .name .wordmark { height: 26px; width: 161px; }
-.hub-name .wordmark { height: 20px; width: 124px; }
+/* v0.6.16 Schriftzug StageMate in Hypik (Regelwerk P58, ersetzt Over There), als Pfad; Seitenverhältnis 13 : 1 */
+.wordmark { display: block; height: 12px; width: 156px; max-width: none; flex: none; color: #fff; }
+.hero-brand .name .wordmark { height: 15px; width: 195px; }
+.hub-name .wordmark { height: 12px; width: 156px; }
 /* v0.6.4 Fusszeile nach Regelwerk: Produktname, Version, Made by Housi, Coded with Claude */
 .app-version .vcred { font-size: 10px; color: #5c5f6c; margin-top: 2px; }
 .sidebar.collapsed .app-version .vcred { display: none; }
@@ -1850,3 +1847,56 @@ html, body { height: 100%; height: 100dvh; }
 #nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 #nav::-webkit-scrollbar { display: none; }
 #nav .nav-item.dragging { transform-origin: center; }
+
+/* v0.6.18 Akzentfarbe als Farbverlauf (wie der Schriftzug): Flächen und Ränder. Text, Symbole und Schatten bleiben einfarbig (var(--accent)). */
+:root { --accent-grad: linear-gradient(90deg, #e8a33d 0%, #ff2d78 30%, #9040f0 55%, #2a6bff 80%, #1ba3a8 100%); }
+/* heller Verlauf für Flächen mit dunkler Schrift (lesbar auch im violetten und blauen Teil) */
+:root { --accent-grad-soft: linear-gradient(90deg, #e8a33d 0%, color-mix(in srgb, #ff2d78 65%, #fff) 30%, color-mix(in srgb, #9040f0 65%, #fff) 55%, color-mix(in srgb, #2a6bff 65%, #fff) 80%, color-mix(in srgb, #1ba3a8 65%, #fff) 100%); }
+
+/* Flächen: Punkte und Schalter kräftig, Flächen mit Schrift hell */
+.hero-features i, .band-opt.current .bo-dot, .switch input:checked + span { background: var(--accent-grad); }
+.rr-row.admin .rr-name, .admin-badge, .unsaved-bar .ub-text b, .cal-day.sel, .cal-wday.sel .dn, .tips-hint, .wd-chip.on, .gig-badge.today, .hc-d.sel { background: var(--accent-grad-soft); }
+.hc-d.sel { color: #15161c; }
+.rr-row.admin .rr-name, .wd-chip.on, .gig-badge.today { border-color: transparent; }
+
+/* Ränder: Ring als ::before mit Maske, folgt der Rundung; der eigentliche Rand wird durchsichtig.
+   --gbo = Randbreite des Elements, --gbt = Dicke des Rings */
+:where(.hs-link, .seg button, .cal-mini, .clp-sort-btn, .cl-menu-btn, .cl-link-row, .map-btn, .te-chip, .bov-card, .online-btn,
+  .ovm-sort button, .nh-btn, .ag-row, .dev-tabs button, .hub-wide, .st-btn, .quick-btn, .quick-band, .hub-fold, .sl-row,
+  .sl-card, .lu-row, .chip-btn, .x-tile, .tt-row, .cursor-opt, .sort-opt, .cln-opt, .csm-bands, .theme-opt, .chip) { position: relative; }
+.cursor-opt, .sort-opt, .cln-opt, .csm-bands { --gbo: 1.5px; }
+.theme-opt { --gbo: 2px; }
+.support-links .hs-link:hover, .seg button.on, .seg button.tap, .cal-mini.current, .clp-sort-btn:hover, .cl-menu-btn:hover,
+.cl-link-row:hover, .map-btn:hover, .tag-editor .te-chip:hover, .bov-card:hover, .bov-card.tap, .online-btn:hover, .ovm-sort button.on,
+.nh-btn:hover:not(:disabled), .ag-row:hover, .ag-row.tap, .dev-btn:hover, .dev-tabs button.on, .hub-wide:hover, .st-btn:hover,
+.quick-btn:hover, .quick-btn.tap, .quick-band:hover, .hub-fold:hover, .sl-row:hover, .sl-card:hover, .sl-card.tap, .lu-row.own,
+.hc-d.today, .chip-btn:hover, .x-tile:hover, .x-tile.tap, .tt-row.tap, .cv-ind, .cursor-opt.on, .sort-opt.on, .cln-opt:hover,
+.cln-opt.on, .csm-bands, .theme-opt.on, .chip.on, .chip.tap { border-color: transparent !important; }
+.support-links .hs-link:hover::before, .seg button.on::before, .seg button.tap::before, .cal-mini.current::before, .clp-sort-btn:hover::before,
+.cl-menu-btn:hover::before, .cl-link-row:hover::before, .map-btn:hover::before, .tag-editor .te-chip:hover::before, .bov-card:hover::before,
+.bov-card.tap::before, .online-btn:hover::before, .ovm-sort button.on::before, .nh-btn:hover:not(:disabled)::before, .ag-row:hover::before,
+.ag-row.tap::before, .dev-btn:hover::before, .dev-tabs button.on::before, .hub-wide:hover::before, .st-btn:hover::before,
+.quick-btn:hover::before, .quick-btn.tap::before, .quick-band:hover::before, .hub-fold:hover::before, .sl-row:hover::before,
+.sl-card:hover::before, .sl-card.tap::before, .lu-row.own::before, .hc-d.today::before, .chip-btn:hover::before, .x-tile:hover::before,
+.x-tile.tap::before, .tt-row.tap::before, .cv-ind::before, .cursor-opt.on::before, .sort-opt.on::before, .cln-opt:hover::before,
+.cln-opt.on::before, .csm-bands::before, .theme-opt.on::before,
+.chip.on:not(.locked):not(.pv-locked)::after, .chip.tap:not(.locked):not(.pv-locked)::after {
+  content: ""; position: absolute; inset: calc(-1 * var(--gbo, 1px)); padding: var(--gbt, var(--gbo, 1px));
+  border-radius: inherit; background: var(--accent-grad); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+/* vorher Rand plus innerer Schatten = 3 px */
+.cursor-opt.on, .cln-opt.on { box-shadow: none; --gbt: 3px; }
+
+/* Eingabefelder (kein ::before möglich): Verlauf als Hintergrund unter dem Rand */
+.field input:focus, .inline-add input:focus, .panel .field input:focus, .hub-search input:focus,
+.modal .field input:focus, .modal .field select:focus, .modal .field textarea:focus {
+  border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent-grad) border-box;
+}
+
+/* Klick-Rückmeldung P21 bei glänzenden Knöpfen: Verlauf als unterste Schicht im Randbereich */
+.btn.btn.btn.tap {
+  border-color: transparent; background: var(--btn-bg), var(--accent-grad);
+  background-clip: padding-box, padding-box, padding-box, border-box; background-origin: padding-box, padding-box, padding-box, border-box;
+}
